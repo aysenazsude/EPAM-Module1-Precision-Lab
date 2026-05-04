@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }}!</h2>
+<p style="text-align:center; margin-bottom:1.5rem;">You are logged in as <strong>{{ current_user.email }}</strong>.</p>
+<a href="{{ url_for('logout') }}" class="btn" style="background:#dc3545;">Logout</a>
+{% endblock %}

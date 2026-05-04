@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Welcome to AuthSystem</h1>
+<p style="text-align:center; margin-bottom:1.5rem;">A simple user authentication system built with Flask.</p>
+{% if current_user.is_authenticated %}
+    <a href="{{ url_for('dashboard') }}" class="btn">Go to Dashboard</a>
+{% else %}
+    <a href="{{ url_for('register') }}" class="btn" style="margin-bottom:0.75rem;">Register</a>
+    <a href="{{ url_for('login') }}" class="btn" style="background:#fff;color:#1a73e8;border:2px solid #1a73e8;">Login</a>
+{% endif %}
+{% endblock %}

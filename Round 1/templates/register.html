@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h2>Create an Account</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.username.label }}
+        {{ form.username(size=32) }}
+        {% for error in form.username.errors %}
+            <div class="errors">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.email.label }}
+        {{ form.email(size=32) }}
+        {% for error in form.email.errors %}
+            <div class="errors">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.password.label }}
+        {{ form.password(size=32) }}
+        {% for error in form.password.errors %}
+            <div class="errors">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password(size=32) }}
+        {% for error in form.confirm_password.errors %}
+            <div class="errors">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div>{{ form.submit() }}</div>
+</form>
+<p class="text-center">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+{% endblock %}
